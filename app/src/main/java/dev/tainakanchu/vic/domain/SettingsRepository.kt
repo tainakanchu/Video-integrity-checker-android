@@ -11,10 +11,14 @@ data class AppSettings(
     val extensions: Set<String> = DEFAULT_EXTENSIONS,
     val checkLastFrame: Boolean = false,
     val skipAlreadyChecked: Boolean = true,
+    val excludeHiddenFiles: Boolean = true,
 ) {
     companion object {
         val DEFAULT_EXTENSIONS: Set<String> = setOf(
             "mp4", "mov", "m4v", "insv", "lrv", "360",
+        )
+        val EXCLUDED_FILENAMES: Set<String> = setOf(
+            ".ds_store", "thumbs.db", "desktop.ini",
         )
     }
 }
@@ -33,6 +37,7 @@ class SettingsRepository(context: Context) {
             extensions = ext.map { it.lowercase() }.toSet(),
             checkLastFrame = prefs.getBoolean(KEY_CHECK_LAST_FRAME, false),
             skipAlreadyChecked = prefs.getBoolean(KEY_SKIP_ALREADY_CHECKED, true),
+            excludeHiddenFiles = prefs.getBoolean(KEY_EXCLUDE_HIDDEN, true),
         )
     }
 
@@ -42,6 +47,7 @@ class SettingsRepository(context: Context) {
             putStringSet(KEY_EXTENSIONS, next.extensions.map { it.lowercase() }.toSet())
             putBoolean(KEY_CHECK_LAST_FRAME, next.checkLastFrame)
             putBoolean(KEY_SKIP_ALREADY_CHECKED, next.skipAlreadyChecked)
+            putBoolean(KEY_EXCLUDE_HIDDEN, next.excludeHiddenFiles)
         }
         _state.value = next
     }
@@ -50,5 +56,6 @@ class SettingsRepository(context: Context) {
         const val KEY_EXTENSIONS = "extensions"
         const val KEY_CHECK_LAST_FRAME = "check_last_frame"
         const val KEY_SKIP_ALREADY_CHECKED = "skip_already_checked"
+        const val KEY_EXCLUDE_HIDDEN = "exclude_hidden_files"
     }
 }

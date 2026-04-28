@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.tainakanchu.vic.R
 import dev.tainakanchu.vic.data.export.ExportFormat
+import dev.tainakanchu.vic.domain.SequenceGroup
 import dev.tainakanchu.vic.domain.VerificationResult
 import dev.tainakanchu.vic.domain.VerificationStatus
 import dev.tainakanchu.vic.ui.SessionViewModel
@@ -64,6 +65,7 @@ fun ResultsScreen(
     onBack: () -> Unit,
 ) {
     val results by viewModel.activeResults.collectAsState()
+    val gaps by viewModel.sequenceGaps.collectAsState()
     var tab by remember { mutableStateOf(ResultTab.ALL) }
     var sort by remember { mutableStateOf(ResultSort.NAME) }
     var menuOpen by remember { mutableStateOf(false) }
@@ -156,6 +158,11 @@ fun ResultsScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
+                if (gaps.isNotEmpty()) {
+                    item(key = "sequence-gaps") {
+                        SequenceGapsCard(gaps)
+                    }
+                }
                 items(filtered, key = { it.uri + it.lastModifiedMs }) { result ->
                     ResultRow(result, onClick = { onSelectResult(result) })
                 }
@@ -185,6 +192,48 @@ private fun ResultRow(result: VerificationResult, onClick: () -> Unit) {
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SequenceGapsCard(groups: List<SequenceGroup>) {
+    ElevatedCard(
+        modifier = Modifier.fillMaxWidth(),
+        colors = androidx.compose.material3.CardDefaults.elevatedCardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = stringResource(R.string.results_sequence_gaps_title),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
+            groups.forEach { group ->
+                val start = group.formatNumber(group.rangeStart)
+                val end = group.formatNumber(group.rangeEnd)
+                val ext = if (group.extension.isBlank()) "" else ".${group.extension}"
+                Text(
+                    text = stringResource(
+                        R.string.results_sequence_gap_summary,
+                        group.prefix,
+                        start,
+                        end,
+                        group.missing.size,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                )
+                val preview = group.missing.take(20)
+                    .joinToString(", ") { "${group.prefix}${group.formatNumber(it)}$ext" }
+                val suffix = if (group.missing.size > preview.count { it == ',' } + 1) " …" else ""
+                Text(
+                    text = preview + suffix,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                )
             }
         }
     }

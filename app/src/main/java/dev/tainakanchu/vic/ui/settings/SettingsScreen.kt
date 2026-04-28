@@ -107,6 +107,19 @@ fun SettingsScreen(viewModel: SessionViewModel, onBack: () -> Unit) {
                     onCheckedChange = { v -> viewModel.updateSettings { it.copy(skipAlreadyChecked = v) } },
                 )
             }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_exclude_hidden_files),
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(
+                    checked = settings.excludeHiddenFiles,
+                    onCheckedChange = { v -> viewModel.updateSettings { it.copy(excludeHiddenFiles = v) } },
+                )
+            }
         }
     }
 }

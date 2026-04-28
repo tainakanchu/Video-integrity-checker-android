@@ -12,6 +12,8 @@ import dev.tainakanchu.vic.data.SessionRepository
 import dev.tainakanchu.vic.data.db.SessionEntity
 import dev.tainakanchu.vic.data.export.ExportFormat
 import dev.tainakanchu.vic.domain.AppSettings
+import dev.tainakanchu.vic.domain.SequenceGapDetector
+import dev.tainakanchu.vic.domain.SequenceGroup
 import dev.tainakanchu.vic.domain.SettingsRepository
 import dev.tainakanchu.vic.domain.VerificationProgress
 import dev.tainakanchu.vic.domain.VerificationResult
@@ -24,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -62,6 +65,10 @@ class SessionViewModel(
         .flatMapLatest { id -> if (id == null) flowOf(emptyList()) else sessionRepository.observeResults(id) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
+    val sequenceGaps: StateFlow<List<SequenceGroup>> = activeResults
+        .map { results -> SequenceGapDetector.detect(results.map { it.name }) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
     private var verifyJob: Job? = null
 
     fun setActiveSession(id: Long?) {
@@ -80,7 +87,7 @@ class SessionViewModel(
                 val current = settings.value
                 val rootDoc = DocumentFile.fromTreeUri(app, treeUri)
                 val rootName = rootDoc?.name
-                val files = scanner.scan(treeUri, current.extensions)
+                val files = scanner.scan(treeUri, current.extensions, current.excludeHiddenFiles)
                 if (files.isEmpty()) {
                     _ui.value = VerificationUiState.Failed("対象拡張子のファイルが見つかりませんでした")
                     return@launch

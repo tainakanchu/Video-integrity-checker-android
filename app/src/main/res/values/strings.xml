@@ -31,6 +31,10 @@
     <string name="settings_extensions">対象拡張子</string>
     <string name="settings_check_last_frame">末尾フレームをチェック (重い)</string>
     <string name="settings_skip_already_checked">前回 OK のファイルをスキップ</string>
+    <string name="settings_exclude_hidden_files">隠しファイル (._* / .DS_Store 等) を除外</string>
+
+    <string name="results_sequence_gaps_title">連番の欠番</string>
+    <string name="results_sequence_gap_summary">%1$s%2$s〜%3$s に %4$d 件の欠番</string>
 
     <string name="status_ok">OK</string>
     <string name="status_warn">WARN</string>
