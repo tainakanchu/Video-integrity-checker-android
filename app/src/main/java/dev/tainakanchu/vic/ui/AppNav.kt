@@ -1,6 +1,5 @@
 package dev.tainakanchu.vic.ui
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -31,9 +30,8 @@ object Routes {
 
 @Composable
 fun AppNav() {
-    val activity = LocalActivity.current
     val context = LocalContext.current
-    val app = (activity?.application ?: context.applicationContext) as VicApplication
+    val app = context.applicationContext as VicApplication
     val navController: NavHostController = rememberNavController()
     val viewModel: SessionViewModel = viewModel(factory = SessionViewModel.factory(app))
 

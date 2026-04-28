@@ -1,7 +1,6 @@
 package dev.tainakanchu.vic.ui.verifying
 
 import android.view.WindowManager
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,19 +20,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.tainakanchu.vic.R
 import dev.tainakanchu.vic.ui.SessionViewModel
 import dev.tainakanchu.vic.ui.VerificationUiState
+import dev.tainakanchu.vic.ui.common.findActivity
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VerifyingScreen(viewModel: SessionViewModel, onCancel: () -> Unit) {
     val state by viewModel.ui.collectAsState()
-    val activity = LocalActivity.current
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
 
     DisposableEffect(activity) {
         activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

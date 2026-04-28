@@ -48,17 +48,18 @@ class Verifier(private val context: Context) {
 
         return pfd.use { descriptor ->
             val extractor = MediaExtractor()
-            try {
+            val mimeType = try {
                 extractor.setDataSource(descriptor.fileDescriptor)
+                (0 until extractor.trackCount)
+                    .asSequence()
+                    .map { extractor.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME) }
+                    .firstOrNull { it?.startsWith("video/") == true }
             } catch (t: Throwable) {
+                extractor.release()
                 return@use Outcome(VerificationStatus.NG, "MediaExtractor failed: ${t.message}", null, null)
+            } finally {
+                runCatching { extractor.release() }
             }
-
-            val mimeType = (0 until extractor.trackCount)
-                .asSequence()
-                .map { extractor.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME) }
-                .firstOrNull { it?.startsWith("video/") == true }
-            extractor.release()
 
             val retriever = MediaMetadataRetriever()
             val durationMs: Long? = try {
