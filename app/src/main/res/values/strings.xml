@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VideoIntegrityChecker</string>
+
+    <string name="home_pick_directory">ディレクトリを選択</string>
+    <string name="home_recent_sessions">過去のセッション</string>
+    <string name="home_no_sessions">まだセッションはありません</string>
+    <string name="home_settings">設定</string>
+
+    <string name="verifying_title">検証中</string>
+    <string name="verifying_cancel">キャンセル</string>
+    <string name="verifying_progress">%1$d / %2$d</string>
+
+    <string name="results_title">結果</string>
+    <string name="results_tab_all">全件</string>
+    <string name="results_tab_ok">OK</string>
+    <string name="results_tab_warn">WARN</string>
+    <string name="results_tab_ng">NG</string>
+    <string name="results_tab_other">その他</string>
+    <string name="results_export_csv">CSV エクスポート</string>
+    <string name="results_export_json">JSON エクスポート</string>
+    <string name="results_sort_name">名前順</string>
+    <string name="results_sort_modified">更新日時順</string>
+    <string name="results_sort_size">サイズ順</string>
+
+    <string name="detail_metadata">メタデータ</string>
+    <string name="detail_error">エラー詳細</string>
+    <string name="detail_revalidate">再検証</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_extensions">対象拡張子</string>
+    <string name="settings_check_last_frame">末尾フレームをチェック (重い)</string>
+    <string name="settings_skip_already_checked">前回 OK のファイルをスキップ</string>
+
+    <string name="status_ok">OK</string>
+    <string name="status_warn">WARN</string>
+    <string name="status_ng">NG</string>
+    <string name="status_skip">SKIP</string>
+    <string name="status_error">ERROR</string>
+</resources>
