@@ -5,6 +5,7 @@ import androidx.room.Room
 import dev.tainakanchu.vic.data.db.AppDatabase
 import dev.tainakanchu.vic.data.export.ResultExporter
 import dev.tainakanchu.vic.data.storage.DocumentTreeScanner
+import dev.tainakanchu.vic.data.storage.ThumbnailLoader
 import dev.tainakanchu.vic.domain.SettingsRepository
 import dev.tainakanchu.vic.domain.Verifier
 
@@ -15,6 +16,7 @@ interface AppContainer {
     val sessionRepository: SessionRepository
     val settingsRepository: SettingsRepository
     val resultExporter: ResultExporter
+    val thumbnailLoader: ThumbnailLoader
 }
 
 class DefaultAppContainer(private val context: Context) : AppContainer {
@@ -31,4 +33,5 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     }
     override val settingsRepository: SettingsRepository by lazy { SettingsRepository(context) }
     override val resultExporter: ResultExporter by lazy { ResultExporter(context) }
+    override val thumbnailLoader: ThumbnailLoader by lazy { ThumbnailLoader(context) }
 }
